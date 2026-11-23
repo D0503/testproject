@@ -1,0 +1,312 @@
+[2026-11-23T11:30:56.337] [DEBUG] debug-file - session manager: set active socket. socketId=dqJ1G7hcM6aZypnxAAAJ
+[2026-11-23T11:30:56.339] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2026-11-23T11:30:56.346] [DEBUG] debug-file - Workers' log level updated to INFO
+[2026-11-23T11:30:56.348] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  optimizationStrategy: 'memory',
+  hotCompile: undefined,
+  hotReloadBuild: undefined,
+  customizedParam: undefined
+}
+[2026-11-23T11:30:56.348] [DEBUG] debug-file - Since current hvigor version 6.26.8 differs from last hvigor version 
+      undefined, delete file-cache.json and task-cache.json.
+[2026-11-23T11:30:56.348] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2026-11-23T11:30:56.350] [DEBUG] debug-file - hvigorfile, resolving /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.355] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2026-11-23T11:30:56.355] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2026-11-23T11:30:56.356] [DEBUG] debug-file - Starting plugin build process
+[2026-11-23T11:30:56.356] [DEBUG] debug-file - App plugin prepare start...
+[2026-11-23T11:30:56.356] [DEBUG] debug-file - App plugin prepare end...
+[2026-11-23T11:30:56.356] [DEBUG] debug-file - App plugin creating...
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - App plugin register hook start...
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - App plugin register hook end...
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - Plugin build process completed
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - Product 'default' build option initialized
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2026-11-23T11:30:56.359] [DEBUG] debug-file - Obtain build option for product 'default'in this build.
+[2026-11-23T11:30:56.360] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2026-11-23T11:30:56.360] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2026-11-23T11:30:56.369] [DEBUG] debug-file - Sdk init in 10 ms 
+[2026-11-23T11:30:56.370] [DEBUG] debug-file - Project task initialization takes 1 ms 
+[2026-11-23T11:30:56.370] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-23T11:30:56.370] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.370] [DEBUG] debug-file - hvigorfile, resolve finished /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.370] [DEBUG] debug-file - hvigorfile, resolving /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Starting plugin build process
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Hap plugin creating...
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - failed to load cangjie to dynamically generate schemas: Error: Cannot find module '@ohos/cangjie-build-support/index'
+Require stack:
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/hooks/cangjie-register.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/strategy/stage-init-strategy.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/abstract-plugin-builder.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/app-plugin-builder.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/factory/plugin-factory.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/index.js
+- /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/internal/lifecycle/configuration.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/boot/index.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/daemon/cluster/worker-process-lifecycle.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/daemon/process/daemon-process-boot-script.js
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=release
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.372] [DEBUG] debug-file - Obtain build option for module 'entry' target 'default'in this build.
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - Module entry task initialization takes 1 ms 
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - Hap plugin register hook start...
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - Hap plugin register hook end...
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - Plugin build process completed
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.373] [DEBUG] debug-file - hvigorfile, resolve finished /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.405] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 32 ms 
+[2026-11-23T11:30:56.405] [DEBUG] debug-file - project has submodules:entry
+[2026-11-23T11:30:56.405] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - load to the disk finished
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Module test-demo Collected Dependency: 
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Module test-demo's total dependency: 0
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Module entry Collected Dependency: /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/src/main/cpp/types/librecon
+[2026-11-23T11:30:56.406] [DEBUG] debug-file - Module entry's total dependency: 1
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - Configuration phase cost:59 ms 
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - Configuration task cost before running: 61 ms 
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - Executing task :entry:clean
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - clean: Worker pool is inactive.
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - entry : clean cost memory 0.10733795166015625
+[2026-11-23T11:30:56.407] [DEBUG] debug-file - runTaskFromQueue task cost before running: 61 ms 
+[2026-11-23T11:30:56.407] [INFO] debug-file - Finished :entry:clean... after 1 ms 
+[2026-11-23T11:30:56.408] [DEBUG] debug-file - Executing task ::clean
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - clean: Worker pool is inactive.
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - test-demo : clean cost memory -2.1440048217773438
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - runTaskFromQueue task cost before running: 63 ms 
+[2026-11-23T11:30:56.409] [INFO] debug-file - Finished ::clean... after 2 ms 
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - Executing task :entry:init
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - entry : init cost memory 0.015472412109375
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - runTaskFromQueue task cost before running: 63 ms 
+[2026-11-23T11:30:56.409] [INFO] debug-file - Finished :entry:init... after 1 ms 
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - Executing task ::init
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - test-demo : init cost memory 0.0129852294921875
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - runTaskFromQueue task cost before running: 63 ms 
+[2026-11-23T11:30:56.409] [INFO] debug-file - Finished ::init... after 1 ms 
+[2026-11-23T11:30:56.409] [DEBUG] debug-file - Obtain build option for module 'entry' target 'default'in this build.
+[2026-11-23T11:30:56.410] [DEBUG] debug-file - There's no busy workers and idle workers need cleanup.
+[2026-11-23T11:30:56.410] [DEBUG] debug-file - hvigor build process will be closed.
+[2026-11-23T11:30:56.442] [DEBUG] debug-file - session manager: send message to worker process. WorkerThreadId: 0, data: {"type":"hvigor_failed","reason":"Server has disconnected."}
+[2026-11-23T11:30:56.442] [DEBUG] debug-file - session manager: send message to worker process. WorkerThreadId: 0, data: {"type":"CloseWatch","reason":"Server has disconnected."}
+[2026-11-23T11:30:56.444] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2026-11-23T11:30:56.444] [DEBUG] debug-file - ABORT_WORK sent to workers.
+[2026-11-23T11:30:56.444] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2026-11-23T11:30:56.553] [DEBUG] debug-file - session manager: set active socket. socketId=pDzyiyqG6pUCxrRYAAAL
+[2026-11-23T11:30:56.557] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2026-11-23T11:30:56.557] [DEBUG] debug-file - Workers' log level updated to INFO
+[2026-11-23T11:30:56.558] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  optimizationStrategy: 'memory',
+  hotCompile: undefined,
+  hotReloadBuild: undefined,
+  customizedParam: undefined
+}
+[2026-11-23T11:30:56.558] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2026-11-23T11:30:56.558] [DEBUG] debug-file - hvigorfile, resolving /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.560] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2026-11-23T11:30:56.560] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2026-11-23T11:30:56.560] [DEBUG] debug-file - Starting plugin build process
+[2026-11-23T11:30:56.561] [DEBUG] debug-file - App plugin prepare start...
+[2026-11-23T11:30:56.561] [DEBUG] debug-file - App plugin prepare end...
+[2026-11-23T11:30:56.561] [DEBUG] debug-file - App plugin creating...
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - App plugin register hook start...
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - App plugin register hook end...
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - Plugin build process completed
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - Product 'default' build option initialized
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - Obtain build option for product 'default'in this build.
+[2026-11-23T11:30:56.562] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2026-11-23T11:30:56.563] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - Sdk init in 17 ms 
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - Project task initialization takes 1 ms 
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - hvigorfile, resolve finished /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+[2026-11-23T11:30:56.579] [DEBUG] debug-file - hvigorfile, resolving /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Starting plugin build process
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Hap plugin creating...
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - failed to load cangjie to dynamically generate schemas: Error: Cannot find module '@ohos/cangjie-build-support/index'
+Require stack:
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/hooks/cangjie-register.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/strategy/stage-init-strategy.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/abstract-plugin-builder.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/app-plugin-builder.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/src/plugin/factory/plugin-factory.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor-ohos-plugin/index.js
+- /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigorfile.ts
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/internal/lifecycle/configuration.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/boot/index.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/daemon/cluster/worker-process-lifecycle.js
+- /Applications/DevEco-Studio.app/Contents/tools/hvigor/hvigor/src/base/daemon/process/daemon-process-boot-script.js
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=release
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-23T11:30:56.581] [DEBUG] debug-file - Obtain build option for module 'entry' target 'default'in this build.
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - Module entry task initialization takes 1 ms 
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - Hap plugin register hook start...
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - Hap plugin register hook end...
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - Plugin build process completed
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.582] [DEBUG] debug-file - hvigorfile, resolve finished /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/hvigorfile.ts
+[2026-11-23T11:30:56.615] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 34 ms 
+[2026-11-23T11:30:56.616] [DEBUG] debug-file - project has submodules:entry
+[2026-11-23T11:30:56.616] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2026-11-23T11:30:56.616] [DEBUG] debug-file - load to the disk finished
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Module test-demo Collected Dependency: 
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Module test-demo's total dependency: 0
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Module entry Collected Dependency: /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/src/main/cpp/types/librecon
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Module entry's total dependency: 1
+[2026-11-23T11:30:56.617] [DEBUG] debug-file - Configuration phase cost:60 ms 
+[2026-11-23T11:30:56.618] [DEBUG] debug-file - Configuration task cost before running: 61 ms 
+[2026-11-23T11:30:56.618] [DEBUG] debug-file - Executing task :entry:default@PreBuild
+[2026-11-23T11:30:56.619] [DEBUG] debug-file - Task 'entry:default@PreBuild' cost while wrapping incremental declarations: 1 ms 
+[2026-11-23T11:30:56.621] [DEBUG] debug-file - current product is not Atomic service.
+[2026-11-23T11:30:56.622] [DEBUG] debug-file - Use tool [darwin: JAVA_HOME, CLASSPATH]
+ [
+  {
+    JAVA_HOME: '/Applications/DevEco-Studio.app/Contents/jbr/Contents/Home'
+  },
+  { CLASSPATH: undefined }
+]
+[2026-11-23T11:30:56.622] [DEBUG] debug-file - Use tool [darwin: NODE_HOME]
+ [
+  { NODE_HOME: '/Applications/DevEco-Studio.app/Contents/tools/node' }
+]
+[2026-11-23T11:30:56.622] [DEBUG] debug-file - entry : default@PreBuild cost memory 0.8603668212890625
+[2026-11-23T11:30:56.622] [DEBUG] debug-file - runTaskFromQueue task cost before running: 65 ms 
+[2026-11-23T11:30:56.622] [INFO] debug-file - Finished :entry:default@PreBuild... after 4 ms 
+[2026-11-23T11:30:56.622] [DEBUG] debug-file - Executing task :entry:default@ConfigureCmake
+[2026-11-23T11:30:56.631] [DEBUG] debug-file - entry : default@ConfigureCmake cost memory -7.0534210205078125
+[2026-11-23T11:30:56.631] [DEBUG] debug-file - runTaskFromQueue task cost before running: 74 ms 
+[2026-11-23T11:30:56.631] [INFO] debug-file - Finished :entry:default@ConfigureCmake... after 9 ms 
+[2026-11-23T11:30:56.632] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithCmake
+[2026-11-23T11:30:56.632] [DEBUG] debug-file - Use tool [Cmake]
+ [
+  '/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/build-tools/cmake/bin/cmake',
+  '-H/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/src/main/cpp',
+  '-B/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/arm64-v8a',
+  '-DOHOS_ARCH=arm64-v8a',
+  '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/intermediates/cmake/default/obj/arm64-v8a',
+  '-DCMAKE_BUILD_TYPE=Debug',
+  '-DOHOS_SDK_NATIVE=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native',
+  '-DCMAKE_SYSTEM_NAME=OHOS',
+  '-DCMAKE_OHOS_ARCH_ABI=arm64-v8a',
+  '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+  '-DCMAKE_TOOLCHAIN_FILE=/Applications/DevEco-Studio.app/Contents/sdk/default/hms/native/build/cmake/hmos.toolchain.cmake',
+  '-GNinja',
+  '-DCMAKE_MAKE_PROGRAM=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/build-tools/cmake/bin/ninja',
+  '-DCMAKE_FIND_ROOT_PATH=/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/hvigor/arm64-v8a',
+  '-DPACKAGE_FIND_FILE=/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/hvigor/arm64-v8a/summary.cmake',
+  '--no-warn-unused-cli',
+  '-DHMOS_SDK_NATIVE=/Applications/DevEco-Studio.app/Contents/sdk/default/hms/native'
+]
+[2026-11-23T11:30:56.633] [DEBUG] debug-file - Clean CMakeCache.txt due to outdated CMake configuration.
+[2026-11-23T11:30:56.633] [DEBUG] debug-file - - no fingerprint file, will remove stale cache CMakeCache.txt
+[2026-11-23T11:30:56.634] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is submitted.
+[2026-11-23T11:30:56.635] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is pushed to ready queue.
+[2026-11-23T11:30:56.635] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is not dispatched.
+[2026-11-23T11:30:56.635] [DEBUG] debug-file - entry : default@BuildNativeWithCmake cost memory 0.26404571533203125
+[2026-11-23T11:30:56.735] [DEBUG] debug-file - A work dispatched to worker[9] failed because unable to get work from ready queue.
+[2026-11-23T11:30:56.735] [DEBUG] debug-file - Create  resident worker with id: 8.
+[2026-11-23T11:30:56.736] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] has been dispatched to worker[8].
+[2026-11-23T11:30:57.544] [DEBUG] debug-file - Not searching for unused variables given on the command line.
+-- The C compiler identification is Clang 15.0.4
+
+[2026-11-23T11:30:57.576] [DEBUG] debug-file - -- The CXX compiler identification is Clang 15.0.4
+
+[2026-11-23T11:30:57.750] [DEBUG] debug-file - -- Detecting C compiler ABI info
+
+[2026-11-23T11:30:57.891] [DEBUG] debug-file - -- Detecting C compiler ABI info - done
+
+[2026-11-23T11:30:57.895] [DEBUG] debug-file - -- Check for working C compiler: /Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm/bin/clang - skipped
+
+[2026-11-23T11:30:57.895] [DEBUG] debug-file - -- Detecting C compile features
+
+[2026-11-23T11:30:57.896] [DEBUG] debug-file - -- Detecting C compile features - done
+
+[2026-11-23T11:30:57.928] [DEBUG] debug-file - -- Detecting CXX compiler ABI info
+
+[2026-11-23T11:30:58.036] [DEBUG] debug-file - -- Detecting CXX compiler ABI info - done
+
+[2026-11-23T11:30:58.038] [DEBUG] debug-file - -- Check for working CXX compiler: /Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm/bin/clang++ - skipped
+
+[2026-11-23T11:30:58.038] [DEBUG] debug-file - -- Detecting CXX compile features
+
+[2026-11-23T11:30:58.039] [DEBUG] debug-file - -- Detecting CXX compile features - done
+
+[2026-11-23T11:30:58.049] [DEBUG] debug-file - -- Configuring done (0.9s)
+
+[2026-11-23T11:30:58.054] [DEBUG] debug-file - -- Generating done (0.0s)
+
+[2026-11-23T11:30:58.059] [DEBUG] debug-file - -- Build files have been written to: /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/arm64-v8a
+
+[2026-11-23T11:30:58.061] [DEBUG] debug-file - worker[8] has one work done.
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] done.
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-11-23T11:30:58.067] [INFO] debug-file - Finished :entry:default@BuildNativeWithCmake... after 931 ms 
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - Executing task :entry:compileNative
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - entry : compileNative cost memory 0.012298583984375
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 511 ms 
+[2026-11-23T11:30:58.067] [INFO] debug-file - Finished :entry:compileNative... after 1 ms 
+[2026-11-23T11:30:58.067] [INFO] debug-file - BUILD SUCCESSFUL in 1 s 511 ms 
+[2026-11-23T11:30:58.067] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/AppScope/app.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/src/main/module.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/build-profile.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build-profile.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/src/main/resources/base/profile/main_pages.json cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/hvigor/hvigor-config.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/oh-package.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/oh-package.json5 cache by regenerate.
+[2026-11-23T11:30:58.068] [DEBUG] debug-file - Incremental task entry:default@PreBuild post-execution cost:1 ms .
+[2026-11-23T11:30:58.069] [DEBUG] debug-file - hvigor build process will be closed.
+[2026-11-23T11:30:58.071] [DEBUG] debug-file - session manager: send message to worker process. WorkerThreadId: 0, data: {"type":"hvigor_failed","reason":"Server has disconnected."}
+[2026-11-23T11:30:58.071] [DEBUG] debug-file - session manager: send message to worker process. WorkerThreadId: 0, data: {"type":"CloseWatch","reason":"Server has disconnected."}
+[2026-11-23T11:30:58.071] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2026-11-23T11:30:58.071] [DEBUG] debug-file - ABORT_WORK sent to workers.
+[2026-11-23T11:30:58.071] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.

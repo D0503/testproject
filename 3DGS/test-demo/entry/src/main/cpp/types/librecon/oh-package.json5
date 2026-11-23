@@ -1,0 +1,9 @@
+{
+  "name": "librecon.so",
+  "version": "1.0.0",
+  "description": "Spatial Recon Kit 3DGS native module",
+  "main": "index.d.ts",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

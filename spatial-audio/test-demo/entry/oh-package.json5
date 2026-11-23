@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "spatial audio demo entry",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "libspatialdemo.so": "file:./src/main/cpp/types/libspatialdemo"
+  }
+}

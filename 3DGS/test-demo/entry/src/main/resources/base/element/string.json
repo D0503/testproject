@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Spatial Recon Kit 3DGS verification demo"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Spatial Recon Kit 3DGS verification demo"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "3DGS验证Demo"
+    },
+    {
+      "name": "camera_permission_reason",
+      "value": "AR Engine数据帧接入重建需要使用相机"
+    },
+    {
+      "name": "gyroscope_permission_reason",
+      "value": "AR Engine数据帧接入重建需要使用陀螺仪"
+    },
+    {
+      "name": "accelerometer_permission_reason",
+      "value": "AR Engine数据帧接入重建需要使用加速度计"
+    }
+  ]
+}

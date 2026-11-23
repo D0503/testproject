@@ -1,0 +1,7 @@
+{
+  "modelVersion": "6.1.0",
+  "description": "Spatial Recon Kit 3DGS verification demo",
+  "dependencies": {
+  },
+  "devDependencies": {}
+}

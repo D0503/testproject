@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Spatial Recon Kit 3DGS verification demo entry",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "librecon.so": "file:./src/main/cpp/types/librecon"
+  }
+}

@@ -1,0 +1,17 @@
+{
+	"CommonInfo":{
+		"project.ide.version":"26.0.0.851",
+		"current.select.product":"default",
+		"current.select.buildMode":"",
+		"crossplatform.projectType":""
+	},
+	"BuildOptions":{
+		"SELECT_BUILD_PRODUCT":"default",
+		"BUNDLE_NAME":"com.example.sr3dgsdemo",
+		"BUILD_PATH":{
+			"OUTPUT_PATH":"/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/build/outputs/default"
+		},
+		"SELECT_BUILD_MODE":""
+	},
+	"CertConfig":{}
+}

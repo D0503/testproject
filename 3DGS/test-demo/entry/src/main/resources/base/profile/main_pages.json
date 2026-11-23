@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ReconPage",
+    "pages/RenderPage",
+    "pages/FilterPage",
+    "pages/TiledPage",
+    "pages/EditPage"
+  ]
+}

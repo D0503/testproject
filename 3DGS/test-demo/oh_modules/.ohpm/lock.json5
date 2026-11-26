@@ -21,6 +21,10 @@
         "librecon.so": {
           "specifier": "file:entry/src/main/cpp/types/librecon",
           "version": "file:entry/src/main/cpp/types/librecon"
+        },
+        "libarcap.so": {
+          "specifier": "file:entry/src/main/cpp/types/libarcap",
+          "version": "file:entry/src/main/cpp/types/libarcap"
         }
       },
       "devDependencies": {},
@@ -29,6 +33,14 @@
     }
   },
   "packages": {
+    "libarcap.so@file:entry/src/main/cpp/types/libarcap": {
+      "storePath": "entry/src/main/cpp/types/libarcap",
+      "dependencies": {},
+      "dynamicDependencies": {},
+      "dev": false,
+      "dynamic": false,
+      "maskedByOverrideDependencyMap": false
+    },
     "librecon.so@file:entry/src/main/cpp/types/librecon": {
       "storePath": "entry/src/main/cpp/types/librecon",
       "dependencies": {},

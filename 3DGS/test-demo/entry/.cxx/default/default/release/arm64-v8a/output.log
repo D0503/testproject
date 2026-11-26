@@ -1,0 +1,7 @@
+ninja: Entering directory `/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/release/arm64-v8a'
+[1/4] Building CXX object CMakeFiles/recon.dir/recon_napi.cpp.o
+clang++: warning: argument unused during compilation: '--gcc-toolchain=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[2/4] Building CXX object CMakeFiles/arcap.dir/ar/ar_capture_napi.cpp.o
+clang++: warning: argument unused during compilation: '--gcc-toolchain=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[3/4] Linking CXX shared library /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libarcap.so
+[4/4] Linking CXX shared library /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/librecon.so

@@ -1,0 +1,12 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ReconPage",
+    "pages/ArReconPage",
+    "pages/Gfx3dCheckPage",
+    "pages/RenderPage",
+    "pages/FilterPage",
+    "pages/TiledPage",
+    "pages/EditPage"
+  ]
+}

@@ -23,3 +23,8 @@ find_library(
 add_library(recon SHARED recon_napi.cpp)
 
 target_link_libraries(recon PUBLIC ${spatialrecon-lib} ${arengine-lib} ${hilog-lib} libace_napi.z.so)
+
+# SR-S003 AR Engine 数据帧接入验证库：同样经 find_library 定位的 libspatial_recon_ndk.z.so 链接
+add_library(arcap SHARED ar/ar_capture_napi.cpp)
+
+target_link_libraries(arcap PUBLIC ${spatialrecon-lib} ${arengine-lib} ${hilog-lib} libace_napi.z.so)

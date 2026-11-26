@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="496c19e4-f322-46f6-8d7f-6c56787b9605" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/float-view/scenarios.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/float-view/scenarios.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/live-form/scenarios.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/live-form/scenarios.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/registry.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/capabilities/registry.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/scripts/lib/development-project.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-engineering2/scripts/lib/development-project.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/assets/templates/integration-report.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/assets/templates/integration-report.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/evals.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/evals.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/run-smoke-tests.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/run-smoke-tests.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/run-tool-tests.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/evals/run-tool-tests.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/feature-registry.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/feature-registry.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/assets/ImmersiveMaterialGuard.ets" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/assets/ImmersiveMaterialGuard.ets" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/compatibility.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/compatibility.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/profile.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/profile.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/activation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/activation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/component-profile.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/component-profile.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/controls.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/controls.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/navigation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/navigation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/overlays.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/components/overlays.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/implementation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/implementation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/validation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/arkui/validation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/hds/implementation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/hds/implementation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/hds/validation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/routes/hds/validation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/shared/fallback.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/shared/fallback.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/shared/validation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/features/immersive-light/shared/validation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/shared/compatibility-model.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/shared/compatibility-model.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/shared/output-contracts.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/shared/output-contracts.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/feasibility-check.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/feasibility-check.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/implementation.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/implementation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/verification.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/references/workflows/verification.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/check-compatibility.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/check-compatibility.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/inspect-project.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/inspect-project.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/development-device.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/development-device.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/development-report.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/development-report.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/easygo-tools.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/easygo-tools.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/hvigor-build.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/hvigor-build.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/project-tools.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/project-tools.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/smart-reach-tools.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/lib/smart-reach-tools.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/validate-feature-package.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/validate-feature-package.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/validate-structure.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/validate-structure.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/verify-development.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/verify-development.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/verify-integration.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../harmonyos-feature-integration/scripts/verify-integration.mjs" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MMWobDsrZBtVTbWbhKNFQgCjFG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;ace.nodejs.version&quot;: &quot;24.14.1&quot;,
+    &quot;auto_debug_bundleName&quot;: &quot;00000026363DFD5419056EE0A33273ACD42C12F75F6CE93EE5A1BEBAA96FB8E100BEA1AC0AB8FDFF674E832EFA8E8B3FD95303BBC7E9&quot;,
+    &quot;auto_debug_cert_list&quot;: &quot;00000023BBEBC8962E4945CAEA2758610E191B15F25B03EC090C34EB84798EBDE24931DD78F7FE12B9EBE91C95C966A014B939&quot;,
+    &quot;auto_debug_device_list&quot;: &quot;0000019F6F887553F980CC4CC6303EE5D20E50502C031C05E713AD31B22374ECC3725BC7266881A98656F8B01685C6A518D944E2DDCFBB0BFD6E0D8F3B9821112206D531F1B767833C318FF4A14B029AAC7D4E0725DC76D06584BDFB9EF1A74B90A03FE3D2A9E94ED947036E61E245B2D719E59259DB4603970E69188A72E5C57FD3230CE9B42F1206B1EB4636431DA55D4AE9DA46F37C8E086C7967344142ACAD3D7DBF2AD9FEF49DEA0FEB30AA6BC238DB4A18582E4DBA04BEB68C8DC7EB0E9FAFA7A7F438DAFF3599C352FE2D445D5F1E8527B488A700159652E9B5D0C1F6C10FAA0CA6A9BC82E90F60F31A028854D4FF29438F682B6D5A0B03DE974208B721A695D629B737394CA1A38D25EC91230872AB1213D8C0083AC17F773B6E68BF56F4E05C4D4813A15751D95909505C5A1270267E52786F41F219DFCAAFA8E5671604AD71D5B3BB1F78214DFF008E424E7680B1E14FD8DC513AADDD9C55E0C16B8EBC5C13D1CF534859A282EBB72BEEC68674BD891CF41BC2D811838C95E8BE637CD9FE7272192037EC1B1EFA0EDE6786E190D8034C61634B4017AB13CE10B3959A90BD2CF1F9C0DAA0A836D9896A87&quot;,
+    &quot;auto_debug_package_name&quot;: &quot;000000263C154F6F6899FA2F32FB71ED39372ECE1446DAE1874C0581071D2B90102D24C82CA35296AD33EDC6AB6A07A4B26D00D1E0E3&quot;,
+    &quot;auto_debug_team_id&quot;: &quot;00000021CA5E541F299C50C72A69C72BD2D49CDA5F7D5CF47B980AE144B12B48DACCFD710A238D1499AC271CCC82C0CCED&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo&quot;,
+    &quot;projectSizeLastTraceTimestamp-559c833f558cbbce85663c31f7fd322134b805de1f581062ff25df91a64e&quot;: &quot;1795176233694&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;reqPermissions&quot;: []
+  }
+}</component>
+  <component name="RunManager" selected="Application.entry">
+    <configuration name="entry" type="HotReLoadTask" factoryName="Hot Reload">
+      <MODULE_NAME />
+      <REINSTALL_APPLICATION>true</REINSTALL_APPLICATION>
+      <ENVIRONMENT_VARIABLES>[]</ENVIRONMENT_VARIABLES>
+      <DEBUG_LINE_ENABLE_DATA>false</DEBUG_LINE_ENABLE_DATA>
+      <AUTO_DEPENDENCIES_DATA>true</AUTO_DEPENDENCIES_DATA>
+      <WEB_VIEW_DEBUG>false</WEB_VIEW_DEBUG>
+      <INSTALL_FLAGS_CONFIG_KEY />
+      <LAUNCH_FLAGS_CONFIG_KEY />
+      <LAUNCH_ABILITY_CONFIG_TYPE>默认 Ability</LAUNCH_ABILITY_CONFIG_TYPE>
+      <LAUNCH_ABILITY_CONFIG_VALUE />
+      <SYMBOL_DIRS>[]</SYMBOL_DIRS>
+      <DEBUGGER_TYPE>Detect Automatically</DEBUGGER_TYPE>
+      <MULTI_HAP_MODULE_DATA>[]</MULTI_HAP_MODULE_DATA>
+      <SHOW_STATIC_VARIABLES>true</SHOW_STATIC_VARIABLES>
+      <LOGGING_TARGET_CHANNELS>lldb process:gdb-remote packets</LOGGING_TARGET_CHANNELS>
+      <USER_POST_ATTACH_COMMANDS>[]</USER_POST_ATTACH_COMMANDS>
+      <USER_STARTUP_COMMANDS>[]</USER_STARTUP_COMMANDS>
+      <ETS_SOURCE_PARIS>[]</ETS_SOURCE_PARIS>
+      <DEPLOY_MULTI_HAP>false</DEPLOY_MULTI_HAP>
+      <ALL_MODULES>false</ALL_MODULES>
+      <ASAN_ENABLE_DATA>false</ASAN_ENABLE_DATA>
+      <TSAN_ENABLE_DATA>false</TSAN_ENABLE_DATA>
+      <ERROR_INFO_ENHANCE_ENABLE_DATA>false</ERROR_INFO_ENHANCE_ENABLE_DATA>
+      <MULTI_THREAD_CHECK_SELECTED_DATA>false</MULTI_THREAD_CHECK_SELECTED_DATA>
+      <UBSAN_ENABLE_DATA>false</UBSAN_ENABLE_DATA>
+      <HWASAN_ENABLE_DATA>false</HWASAN_ENABLE_DATA>
+      <BINXO_ENABLE_DATA>false</BINXO_ENABLE_DATA>
+      <BLACK_COVERAGE_ENABLE_DATA>false</BLACK_COVERAGE_ENABLE_DATA>
+      <HOT_RELOAD_MODULE_NAME>entry</HOT_RELOAD_MODULE_NAME>
+      <method v="2">
+        <option name="Build.Hvigor.HotReloadBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="entry" type="OhosDebugTask" factoryName="OpenHarmony App">
+      <MODULE_NAME>entry</MODULE_NAME>
+      <REINSTALL_APPLICATION>true</REINSTALL_APPLICATION>
+      <ENVIRONMENT_VARIABLES>[]</ENVIRONMENT_VARIABLES>
+      <DEBUG_LINE_ENABLE_DATA>false</DEBUG_LINE_ENABLE_DATA>
+      <AUTO_DEPENDENCIES_DATA>true</AUTO_DEPENDENCIES_DATA>
+      <WEB_VIEW_DEBUG>false</WEB_VIEW_DEBUG>
+      <INSTALL_FLAGS_CONFIG_KEY />
+      <LAUNCH_FLAGS_CONFIG_KEY />
+      <LAUNCH_ABILITY_CONFIG_TYPE>默认 Ability</LAUNCH_ABILITY_CONFIG_TYPE>
+      <LAUNCH_ABILITY_CONFIG_VALUE />
+      <SYMBOL_DIRS>[]</SYMBOL_DIRS>
+      <DEBUGGER_TYPE>Detect Automatically</DEBUGGER_TYPE>
+      <MULTI_HAP_MODULE_DATA>[]</MULTI_HAP_MODULE_DATA>
+      <SHOW_STATIC_VARIABLES>true</SHOW_STATIC_VARIABLES>
+      <LOGGING_TARGET_CHANNELS>lldb process:gdb-remote packets</LOGGING_TARGET_CHANNELS>
+      <USER_POST_ATTACH_COMMANDS>[]</USER_POST_ATTACH_COMMANDS>
+      <USER_STARTUP_COMMANDS>[]</USER_STARTUP_COMMANDS>
+      <ETS_SOURCE_PARIS>[]</ETS_SOURCE_PARIS>
+      <DEPLOY_MULTI_HAP>false</DEPLOY_MULTI_HAP>
+      <ALL_MODULES>false</ALL_MODULES>
+      <ASAN_ENABLE_DATA>false</ASAN_ENABLE_DATA>
+      <TSAN_ENABLE_DATA>false</TSAN_ENABLE_DATA>
+      <ERROR_INFO_ENHANCE_ENABLE_DATA>false</ERROR_INFO_ENHANCE_ENABLE_DATA>
+      <MULTI_THREAD_CHECK_SELECTED_DATA>false</MULTI_THREAD_CHECK_SELECTED_DATA>
+      <UBSAN_ENABLE_DATA>false</UBSAN_ENABLE_DATA>
+      <HWASAN_ENABLE_DATA>false</HWASAN_ENABLE_DATA>
+      <BINXO_ENABLE_DATA>false</BINXO_ENABLE_DATA>
+      <BLACK_COVERAGE_ENABLE_DATA>false</BLACK_COVERAGE_ENABLE_DATA>
+      <method v="2">
+        <option name="Build.Hvigor.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="496c19e4-f322-46f6-8d7f-6c56787b9605" name="更改" comment="" />
+      <created>1795161092753</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795161092753</updated>
+    </task>
+    <servers />
+  </component>
+</project>

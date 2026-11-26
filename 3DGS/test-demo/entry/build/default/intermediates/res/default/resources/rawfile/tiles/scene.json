@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "synthetic-tiled-3dgs",
+  "tiles": [
+    {
+      "uri": "tile_0.sog",
+      "aabbMin": [
+        0,
+        0,
+        0
+      ],
+      "aabbMax": [
+        2.2,
+        2.2,
+        2.2
+      ],
+      "level": 0
+    }
+  ]
+}

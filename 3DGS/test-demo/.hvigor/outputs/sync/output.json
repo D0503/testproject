@@ -92,7 +92,21 @@
     ],
     "PROFILE_OPT": {
       "app": {
-        "signingConfigs": [],
+        "signingConfigs": [
+          {
+            "name": "default",
+            "type": "HarmonyOS",
+            "material": {
+              "certpath": "/Users/ming/.ohos/config/default_test-demo_obStJv8KLTYjuF64WuYU1x7XuKFUCvBcLWBkr62kfY=.cer",
+              "keyAlias": "debugKey",
+              "keyPassword": "0000001ac456c766fab1deb257a5ad3d6895d748665cd78b2ce31f79467d96bba27fd9e3b0c73233e63e",
+              "profile": "/Users/ming/.ohos/config/default_test-demo_obStJv8KLTYjuF64WuYU1x7XuKFUCvBcLWBkr62kfY=.p7b",
+              "signAlg": "SHA256withECDSA",
+              "storeFile": "/Users/ming/.ohos/config/default_test-demo_obStJv8KLTYjuF64WuYU1x7XuKFUCvBcLWBkr62kfY=.p12",
+              "storePassword": "0000001ac456c766fab1deb257a5ad3d6895d748665cd78b2ce31f79467d96bba27fd9e3b0c73233e63e"
+            }
+          }
+        ],
         "products": [
           {
             "name": "default",
@@ -104,7 +118,8 @@
                 "caseSensitiveCheck": true,
                 "useNormalizedOHMUrl": true
               }
-            }
+            },
+            "signingConfig": "default"
           }
         ],
         "buildModeSet": [

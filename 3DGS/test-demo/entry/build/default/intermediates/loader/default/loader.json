@@ -1,0 +1,25 @@
+{
+  "modulePathMap": {
+    "entry": "/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry"
+  },
+  "compileMode": "esmodule",
+  "projectRootPath": "/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo",
+  "nodeModulesPath": "/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/intermediates/loader_out/default/node_modules",
+  "byteCodeHarInfo": {},
+  "declarationEntry": [],
+  "moduleName": "entry",
+  "hspNameOhmMap": {},
+  "harNameOhmMap": {},
+  "packageManagerType": "ohpm",
+  "compileEntry": [
+    "/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/generated/r/default/ResourceTable.ts"
+  ],
+  "otherCompileFiles": [],
+  "dynamicImportLibInfo": {},
+  "routerMap": [],
+  "hspResourcesMap": {},
+  "updateVersionInfo": {},
+  "customizedHar": false,
+  "anBuildOutPut": "/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/build/default/intermediates/loader_out/default/an/arm64-v8a",
+  "anBuildMode": "type"
+}

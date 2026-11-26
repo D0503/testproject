@@ -6,6 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "librecon.so": "file:./src/main/cpp/types/librecon"
+    "librecon.so": "file:./src/main/cpp/types/librecon",
+    "libarcap.so": "file:./src/main/cpp/types/libarcap"
   }
 }

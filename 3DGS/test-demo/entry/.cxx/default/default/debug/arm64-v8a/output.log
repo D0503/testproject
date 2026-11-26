@@ -1,16 +1,2 @@
-Not searching for unused variables given on the command line.
--- The C compiler identification is Clang 15.0.4
--- The CXX compiler identification is Clang 15.0.4
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm/bin/clang - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm/bin/clang++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Configuring done (0.9s)
--- Generating done (0.0s)
--- Build files have been written to: /Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/arm64-v8a
+ninja: Entering directory `/Users/ming/Desktop/projectResource/OSFeature/results/spatial-recon-3dgs/D01/test-demo/entry/.cxx/default/default/debug/arm64-v8a'
+ninja: no work to do.

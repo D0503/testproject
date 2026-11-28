@@ -1,6 +1,6 @@
 # 报告契约
 
-`review-report.json` 是唯一规范数据源；`review-report.md` 必须由它渲染。契约版本为 `1.1`，模式固定为 `document-review`。
+`review-report.json` 是唯一规范数据源；`review-report.md` 必须由它渲染。契约版本为 `1.1`。模式固定为 `document-review`。
 
 结构参考 [文档审查报告模板](../../assets/report-template/review-report.md)。各问题补充发现日期、官网修复状态、状态记录日期及四维问题分类，字段规则见 [问题记录字段](../issue-record-fields.md)。四维问题分类与原九维评分分别维护，原评分和门禁契约不变。
 
@@ -114,6 +114,8 @@
 
 严重度：`Blocker`、`High`、`Medium`、`Low`、`Suggestion`。置信度：`certain`、`high`、`medium`、`low`。
 
+版本范围使用正整数数组 `apiLevels`，数组须非空且无重复。新报告中的 `confirmed/external_technical` 问题须在 finding 中填写被检验主张的 API 级别，并引用至少一条独立外部证据。该证据的 `apiLevels` 须覆盖该问题列出的每个级别，例如主张 `[25, 26]` 可引用覆盖 `[25, 26, 27]` 的证据，只有 `[25]` 不够。仅记录来源明确覆盖的级别，不能从相邻 API 或未知 SDK 到 API 的映射推断。不同级别依赖不同证据时，按实际版本拆分主张。范围无法确认时写入 `pendingVerifications`。 问题或其引用的外部证据提供 `apiLevels` 时，校验器检查对应级别覆盖。历史记录两侧均未填写时，按原 1.1 规则核验外部证据及其版本标注。`apiLevels` 只写入 JSON。
+
 ## evidence
 
 每项包含：
@@ -123,7 +125,8 @@
 - `source`：绝对路径、规范 URL、SDK 路径或验证环境。
 - `locator`：章节、行号、符号或日志定位。
 - `claim`：该证据具体支持什么。
-- `version`：明确版本；未知时为 `null`。
+- `version`：保留来源的明确版本描述，例如 SDK 版本或官方版本标注。未知时为 `null`。
+- `apiLevels`：可选，证据实际覆盖的 API 级别数组。为新报告的外部技术结论提供确认依据时须填写，同时保留 `version` 及证据位置。
 - `capturedAt`：官网抓取/验证时间；未知时为 `null`。
 - `sha256`：正文、文件或日志哈希；未知时为 `null`。
 

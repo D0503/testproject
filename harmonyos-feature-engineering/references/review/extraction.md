@@ -10,7 +10,7 @@ node <skill>/scripts/prepare-review.mjs "<file|directory>" [--output "<temporary
 
 支持 `.md`、`.markdown`、`.html`、`.htm`、`.txt`。记录绝对路径、字节数、SHA-256 和本地修改时间；本地修改时间只用于文件完整性，不得写入官网抓取时间。
 
-解析标题、章节、段落、代码围栏、链接、媒体、版本声明和来源元数据。文件内容超过脚本限制时停止并报告，不做静默截断。
+解析标题、章节、段落、代码围栏、链接、媒体、版本声明和来源元数据。Markdown 保留原始行号，反引号或波浪号围栏内的内容不计为标题。HTML 转换后保留图片地址、替代文本和图注，预检在 `documents[].images` 记录每处图片的目标、章节和行号。相对图片地址按原文件或官网页面定位。`lineBasis` 为 `converted_markdown` 时，行号属于转换稿，报告引用原始 HTML 时使用章节或元素定位。文件内容超过脚本限制时停止并报告，不做静默截断。
 
 ## 目录
 
@@ -25,6 +25,8 @@ node <skill>/scripts/prepare-review.mjs "<file|directory>" [--output "<temporary
 - 引用页面是否已快照，媒体是否可用。
 
 内部索引路径不得逃逸到快照目录之外。哈希不一致属于源完整性错误，报告不能声称审查的是索引所描述的快照。`source-manifest.json` 不作为用户输入；直接传入时要求改为提供其所在目录。
+
+开发冻结快照支持传入 `frozen/` 或 `frozen/snapshots/`。预检按 `frozen.json` 读取正文，保留官网 URL、抓取时间和预期 SHA-256。索引缺失、文件缺失或哈希不符时预检返回失败，未知抓取时间保持 `null`。
 
 ## 官网 URL
 

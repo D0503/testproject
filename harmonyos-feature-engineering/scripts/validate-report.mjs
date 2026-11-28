@@ -50,6 +50,22 @@ function nullableHash(value, path, errors) {
   if (value !== null && (typeof value !== "string" || !/^[a-f0-9]{64}$/i.test(value))) errors.push(`${path} 必须是 64 位 SHA-256 或 null`)
 }
 
+function validApiLevels(value) {
+  return Array.isArray(value) && value.length > 0
+    && value.every((level) => Number.isSafeInteger(level) && level > 0)
+    && new Set(value).size === value.length
+}
+
+function evidenceCoversApiLevels(evidence, finding) {
+  return typeof evidence.version === "string" && evidence.version.trim().length > 0
+    && validApiLevels(evidence.apiLevels) && validApiLevels(finding.apiLevels)
+    && finding.apiLevels.every((level) => evidence.apiLevels.includes(level))
+}
+
+function hasApiLevelScope(finding, evidence) {
+  return finding.apiLevels !== undefined || evidence.some((item) => item.apiLevels !== undefined)
+}
+
 function referencedEvidence(finding, evidenceById) {
   return Array.isArray(finding.evidenceRefs) ? finding.evidenceRefs.map((id) => evidenceById.get(id)).filter(Boolean) : []
 }
@@ -115,19 +131,22 @@ function validateInternalConflict(finding, path, evidenceById, errors) {
 }
 
 export function deriveIntegrationGate(report) {
-  const findings = Array.isArray(report.findings) ? report.findings : []
+  const findings = Array.isArray(report.findings) ? report.findings.filter(object) : []
   if (
     findings.some((item) => item.status === "confirmed" && item.severity === "Blocker") ||
     findings.some((item) => item.integrationAffecting === true && item.severity === "High" && ["confirmed", "likely"].includes(item.status))
   ) return "blocked"
 
-  const evidenceById = new Map((Array.isArray(report.evidence) ? report.evidence : []).map((item) => [item.id, item]))
-  const technical = (Array.isArray(report.dimensions) ? report.dimensions : []).find((item) => item.id === "technical_correctness")
+  const evidenceById = new Map((Array.isArray(report.evidence) ? report.evidence.filter(object) : []).map((item) => [item.id, item]))
+  const technical = (Array.isArray(report.dimensions) ? report.dimensions : []).find((item) => item?.id === "technical_correctness")
   const insufficient = report.sourceIntegrity?.status === "failed" || technical?.score === null || findings.some((item) => {
     if (item.coreTechnicalClaim !== true || item.claimScope !== "external_technical") return false
     const external = referencedEvidence(item, evidenceById).filter((evidence) => EXTERNAL_EVIDENCE.has(evidence.type))
-    return item.status !== "confirmed" && !external.some((evidence) => evidence.version !== null)
-  }) || (Array.isArray(report.pendingVerifications) && report.pendingVerifications.some((item) => item.priority === "high"))
+    const versionCovered = hasApiLevelScope(item, external)
+      ? external.some((evidence) => evidenceCoversApiLevels(evidence, item))
+      : external.some((evidence) => evidence.version !== null)
+    return item.status !== "confirmed" && !versionCovered
+  }) || (Array.isArray(report.pendingVerifications) && report.pendingVerifications.some((item) => item?.priority === "high"))
   if (insufficient) return "insufficient_evidence"
 
   if (findings.some((item) => ["High", "Medium", "Low"].includes(item.severity) || ["pending", "ambiguous", "version_caveat"].includes(item.status))) {
@@ -139,7 +158,7 @@ export function deriveIntegrationGate(report) {
 export function validateReport(report) {
   const errors = []
   if (!object(report)) return { valid: false, errors: ["报告根节点必须是对象"] }
-  if (report.reviewVersion !== REVIEW_VERSION) errors.push(`reviewVersion 必须为 ${REVIEW_VERSION}`)
+  if (report.reviewVersion !== REVIEW_VERSION) errors.push("reviewVersion 必须为 " + REVIEW_VERSION)
   if (report.mode !== "document-review") errors.push("mode 必须为 document-review")
 
   if (!object(report.input)) errors.push("input 必须是对象")
@@ -212,6 +231,7 @@ export function validateReport(report) {
     requiredString(item.source, `${path}.source`, errors)
     requiredString(item.locator, `${path}.locator`, errors)
     requiredString(item.claim, `${path}.claim`, errors)
+    if (item.apiLevels !== undefined && !validApiLevels(item.apiLevels)) errors.push(path + ".apiLevels 必须为非空且无重复的正整数数组")
     if (item.version !== null) requiredString(item.version, `${path}.version`, errors)
     nullableIsoDate(item.capturedAt, `${path}.capturedAt`, errors)
     nullableHash(item.sha256, `${path}.sha256`, errors)
@@ -237,6 +257,7 @@ export function validateReport(report) {
     if (!CONFIDENCE.has(item.confidence)) errors.push(`${path}.confidence 枚举无效`)
     if (typeof item.integrationAffecting !== "boolean") errors.push(`${path}.integrationAffecting 必须是布尔值`)
     if (typeof item.coreTechnicalClaim !== "boolean") errors.push(`${path}.coreTechnicalClaim 必须是布尔值`)
+    if (item.apiLevels !== undefined && !validApiLevels(item.apiLevels)) errors.push(path + ".apiLevels 必须为非空且无重复的正整数数组")
     if (!CLAIM_SCOPE.has(item.claimScope)) errors.push(`${path}.claimScope 枚举无效`)
     if (!object(item.location)) errors.push(`${path}.location 必须是对象`)
     else {
@@ -254,7 +275,11 @@ export function validateReport(report) {
       if (item.status === "confirmed" && item.claimScope === "external_technical") {
         const external = linked.filter((evidence) => EXTERNAL_EVIDENCE.has(evidence.type))
         if (!external.length) errors.push(`${path} 的 confirmed 外部技术结论缺少独立证据`)
-        if (!external.some((evidence) => evidence.version !== null)) errors.push(`${path} 的 confirmed 外部技术结论缺少同版本证据`)
+        if (hasApiLevelScope(item, external)) {
+          if (!external.some((evidence) => evidenceCoversApiLevels(evidence, item))) errors.push(path + " 的 confirmed 外部技术结论缺少覆盖全部 apiLevels 的独立证据")
+        } else if (!external.some((evidence) => evidence.version !== null)) {
+          errors.push(path + " 的 confirmed 外部技术结论缺少同版本证据")
+        }
       }
       if (item.status === "confirmed" && item.claimScope === "internal_consistency") {
         const internal = linked.filter((evidence) => ["target", "internal"].includes(evidence.type))

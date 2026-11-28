@@ -20,9 +20,9 @@
         "preferredApi": 23,
         "validatedLocalVersion": null,
         "requiredDeclarationGlobs": [
-          "openharmony/**/ohaudiosuite/native_audio_suite_base.h",
-          "openharmony/**/ohaudiosuite/native_audio_suite_engine.h",
-          "openharmony/**/ohaudio/native_audiorenderer.h"
+          "openharmony/native/sysroot/usr/include/ohaudiosuite/native_audio_suite_base.h",
+          "openharmony/native/sysroot/usr/include/ohaudiosuite/native_audio_suite_engine.h",
+          "openharmony/native/sysroot/usr/include/ohaudio/native_audiorenderer.h"
         ],
         "requiredSymbols": [
           "EFFECT_NODE_TYPE_SPACE_RENDER",
@@ -67,7 +67,7 @@
         "preferredApi": 18,
         "validatedLocalVersion": null,
         "requiredDeclarationGlobs": [
-          "openharmony/ets/api/@ohos.audio.d.ts"
+          "openharmony/ets/api/@ohos.multimedia.audio.d.ts"
         ],
         "requiredSymbols": [
           "getSpatializationManager",

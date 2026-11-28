@@ -98,7 +98,7 @@ function declaredVersions(markdown) {
   return [...new Set(versions)]
 }
 
-async function defaultFetcher(url) {
+export async function fetchSnapshotPage(url) {
   const temporaryDirectory = await mkdtemp(join(tmpdir(), "harmony-doc-snapshot-"))
   const outputFile = join(temporaryDirectory, "fetch.json")
   try {
@@ -106,6 +106,7 @@ async function defaultFetcher(url) {
       await execFileAsync(process.execPath, [join(SCRIPT_DIR, "fetch-doc.mjs"), url, "--output", outputFile], {
         encoding: "utf8",
         maxBuffer: MAX_BUFFER,
+        timeout: 90_000,
         windowsHide: true,
       })
     } catch (error) {
@@ -180,7 +181,7 @@ export async function snapshotOfficialUrl(rawUrl, options = {}) {
   const maxPages = options.maxPages ?? DEFAULT_MAX_PAGES
   const includeLinkedPages = options.includeLinkedPages ?? true
   if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 50) throw new Error("maxPages 必须是 1–50 的整数")
-  const fetcher = options.fetcher ?? defaultFetcher
+  const fetcher = options.fetcher ?? fetchSnapshotPage
   const rootRoute = documentRoute(initialUrl)
   const queue = [initialUrl]
   const queued = new Set(queue)

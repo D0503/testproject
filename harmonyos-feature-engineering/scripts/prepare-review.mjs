@@ -102,6 +102,7 @@ async function parseLocalDocument(sourcePath, metadata = {}) {
     contentStatus: metadata.contentStatus ?? null,
     sourceMetadata: collectSourceMetadata(raw, metadata.officialUrl ?? null),
     versionStatements: collectVersionStatements(parsed.contentMarkdown),
+    lineBasis: sourceFormat === "html" ? "converted_markdown" : "source",
     ...parsed,
   }
 }
@@ -120,6 +121,7 @@ async function fetchOfficialDocument(input) {
     else throw new Error(`官网抓取失败: ${String(error?.stderr || error?.message || error).trim()}`)
   }
   const fetched = JSON.parse(stdout)
+  const parsed = parseMarkdown(fetched.contentMarkdown, { title: fetched.title })
   return {
     id: fetched.documentId ?? new URL(fetched.canonicalUrl).pathname.split("/").filter(Boolean).at(-1) ?? "official-document",
     sourcePath: null,
@@ -137,12 +139,8 @@ async function fetchOfficialDocument(input) {
     fetchWarnings: fetched.warnings ?? [],
     sourceMetadata: collectSourceMetadata(fetched.contentMarkdown, fetched.canonicalUrl),
     versionStatements: collectVersionStatements(fetched.contentMarkdown),
-    title: fetched.title,
-    contentMarkdown: fetched.contentMarkdown,
-    contentText: fetched.contentText,
-    sections: fetched.sections,
-    codeBlocks: fetched.codeBlocks,
-    links: fetched.links,
+    ...parsed,
+    lineBasis: fetched.contentType === "text/markdown" ? "source" : "converted_markdown",
   }
 }
 
@@ -155,7 +153,7 @@ async function exists(path) {
   }
 }
 
-async function readManifest(manifestPath, integrity) {
+async function readManifest(manifestPath, integrity, { frozen = false } = {}) {
   const manifestStat = await stat(manifestPath)
   if (manifestStat.size > MAX_BYTES) throw new Error(`内部快照索引超过 ${MAX_BYTES} 字节上限`)
   let manifest
@@ -164,12 +162,35 @@ async function readManifest(manifestPath, integrity) {
   } catch (error) {
     throw new Error(`无法解析内部快照索引 ${manifestPath}: ${error instanceof Error ? error.message : String(error)}`)
   }
-  if (!Array.isArray(manifest.snapshots)) throw new Error("内部快照索引缺少 snapshots 数组")
+  if (!Array.isArray(manifest?.snapshots)) throw new Error("内部快照索引缺少 snapshots 数组")
   const root = dirname(manifestPath)
   const rootRealPath = await realpath(root)
   const documents = []
   const defaultCapture = manifest.capture?.capturedAt ?? null
-  for (const snapshot of manifest.snapshots) {
+  const ids = new Set()
+  for (const entry of manifest.snapshots) {
+    let snapshot = entry
+    if (frozen) {
+      const id = entry?.snapshotId
+      if (typeof id !== "string" || !/^[a-zA-Z0-9_-][a-zA-Z0-9._~-]*$/.test(id) || ids.has(id)) {
+        integrity.errors.push("冻结快照的 snapshotId 无效或重复: " + String(id))
+        continue
+      }
+      ids.add(id)
+      let officialUrl
+      try {
+        officialUrl = validateOfficialPageUrl(entry.officialUrl)
+      } catch (error) {
+        integrity.errors.push("冻结快照官网 URL 无效: " + id + " (" + error.message + ")")
+        continue
+      }
+      if (entry.fetchedAt != null && (typeof entry.fetchedAt !== "string" || Number.isNaN(Date.parse(entry.fetchedAt)))) {
+        integrity.errors.push("冻结快照抓取时间无效: " + id)
+        continue
+      }
+      if (entry.fetchedAt == null) integrity.warnings.push("冻结快照未记录官网抓取时间: " + id)
+      snapshot = { id, localPath: join("snapshots", id + ".md"), officialUrl, sha256: entry.contentSha256, capturedAt: entry.fetchedAt, updatedAt: entry.updatedDate }
+    }
     if (!snapshot || typeof snapshot.localPath !== "string") {
       integrity.errors.push("清单快照缺少 localPath")
       continue
@@ -192,13 +213,13 @@ async function readManifest(manifestPath, integrity) {
       ...snapshot,
       capturedAt: snapshot.capturedAt ?? defaultCapture,
       declaredUpdatedAt: snapshot.updatedAt ?? null,
-      retrievalMethod: "manifest_snapshot",
+      retrievalMethod: frozen ? "development_frozen_snapshot" : "manifest_snapshot",
     })
     documents.push(document)
     const hashMatches = typeof snapshot.sha256 === "string" && snapshot.sha256.toLowerCase() === document.sha256
     integrity.items.push({
       id: document.id,
-      source: sourcePath,
+      source: document.sourcePath,
       officialUrl: document.sourceUrl,
       expectedSha256: snapshot.sha256 ?? null,
       sha256: document.sha256,
@@ -208,11 +229,26 @@ async function readManifest(manifestPath, integrity) {
     })
     if (!hashMatches) integrity.errors.push(`SHA-256 不匹配: ${snapshot.localPath}`)
   }
-  if (!defaultCapture) integrity.warnings.push("官网抓取时间未记录；未使用本地修改时间替代")
+  if (!frozen && !defaultCapture) integrity.warnings.push("官网抓取时间未记录；未使用本地修改时间替代")
   return { manifest, documents, root }
 }
 
 async function readDirectory(inputPath, integrity) {
+  const directoryName = basename(inputPath)
+  const possibleFrozenRoot = directoryName === "snapshots" ? dirname(inputPath) : inputPath
+  const frozenPath = join(possibleFrozenRoot, "frozen.json")
+  const hasFrozenIndex = await exists(frozenPath)
+  const missingExpectedIndex = basename(possibleFrozenRoot) === "frozen"
+    && (directoryName === "snapshots" || await exists(join(inputPath, "snapshots")))
+  if (hasFrozenIndex || missingExpectedIndex) {
+    integrity.manifestUsed = true
+    if (!hasFrozenIndex) {
+      integrity.errors.push("冻结快照缺少索引: " + frozenPath)
+      return { documents: [], root: possibleFrozenRoot, manifest: null, manifestPath: frozenPath }
+    }
+    return { ...(await readManifest(frozenPath, integrity, { frozen: true })), manifestPath: frozenPath }
+  }
+
   const manifestPath = join(inputPath, "source-manifest.json")
   if (await exists(manifestPath)) {
     integrity.manifestUsed = true
@@ -239,12 +275,14 @@ async function readDirectory(inputPath, integrity) {
   return { manifest: null, documents, root: inputPath, manifestPath: null }
 }
 
-function collectMarkdownTargets(markdown) {
-  const targets = []
-  for (const match of markdown.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
-    targets.push({ target: match[1].trim().replace(/^<|>$/g, ""), index: match.index, image: match[0].startsWith("!") })
-  }
-  return targets
+function collectMarkdownTargets(document) {
+  const lines = document.contentMarkdown.split("\n")
+  for (const block of document.codeBlocks) lines.fill("", block.startLine - 1, block.endLine)
+  const links = lines.flatMap((text, index) => Array.from(
+    text.matchAll(/(?<!!)\[((?:\\.|[^\]\\])*)\]\(([^)]+)\)/g),
+    (match) => ({ target: match[2].trim().replace(/^<|>$/g, ""), line: index + 1 }),
+  ))
+  return [...links, ...document.images]
 }
 
 function addCandidate(candidates, type, message, locations = [], details = {}) {
@@ -299,8 +337,7 @@ async function buildPreflight(documents, root, manifest) {
   const candidates = []
 
   for (const document of documents) {
-    const content = document.contentMarkdown
-    if (!/^#\s+\S+/m.test(content)) addCandidate(candidates, "missing-h1", "文档缺少一级标题。", [locationFor(document, 1)])
+    if (!document.sections.some((section) => section.level === 1)) addCandidate(candidates, "missing-h1", "文档缺少一级标题。", [locationFor(document, 1)])
     if (document.contentStatus === "navigation-only" || (document.contentText.length < 200 && document.links.length > 0)) {
       addCandidate(candidates, "navigation-only", "页面正文很短且主要承担导航职责。", [locationFor(document, 1)])
     }
@@ -332,23 +369,29 @@ async function buildPreflight(documents, root, manifest) {
         )
       }
       for (const match of block.content.matchAll(/开发者需要(?:自定义|替换|补充)[^\n]*/g)) {
-        addCandidate(candidates, "external-example-context", "示例依赖开发者自行补充的上下文，可能无法直接复制运行。", [locationFor(document, block.startLine + lineOf(block.content, match.index) - 1, match[0])])
+        addCandidate(candidates, "external-example-context", "示例依赖开发者自行补充的上下文，可能无法直接复制运行。", [locationFor(document, block.startLine + lineOf(block.content, match.index), match[0])])
       }
     }
 
-    for (const link of collectMarkdownTargets(content)) {
-      const line = lineOf(content, link.index)
-      if (/^https:\/\/media:/i.test(link.target)) {
-        addCandidate(candidates, "unresolved-media-reference", "站内媒体引用无法作为当前资料集中的可访问资源。", [locationFor(document, line, link.target)])
+    for (const { target: linkTarget, line } of collectMarkdownTargets(document)) {
+      if (/^https:\/\/media:/i.test(linkTarget)) {
+        addCandidate(candidates, "unresolved-media-reference", "站内媒体引用无法作为当前资料集中的可访问资源。", [locationFor(document, line, linkTarget)])
         continue
       }
-      if (/^[a-z][a-z0-9+.-]*:/i.test(link.target) || link.target.startsWith("#")) continue
+      if (/^[a-z][a-z0-9+.-]*:/i.test(linkTarget) || linkTarget.startsWith("#")) continue
       if (!document.sourcePath) continue
-      const cleanTarget = decodeURIComponent(link.target.split(/[?#]/)[0])
+      const target = linkTarget.split(/[?#]/)[0]
+      let cleanTarget
+      try {
+        cleanTarget = decodeURIComponent(target)
+      } catch {
+        addCandidate(candidates, "broken-relative-link", "相对链接包含无效的 URL 编码。", [locationFor(document, line, linkTarget)])
+        continue
+      }
       if (!cleanTarget) continue
       const targetPath = resolve(dirname(document.sourcePath), cleanTarget)
       if (!isWithin(root, targetPath) || !(await exists(targetPath))) {
-        addCandidate(candidates, "broken-relative-link", "相对链接在资料集内无法解析。", [locationFor(document, line, link.target)], { targetPath })
+        addCandidate(candidates, "broken-relative-link", "相对链接在资料集内无法解析。", [locationFor(document, line, linkTarget)], { targetPath })
       }
     }
 
@@ -431,7 +474,11 @@ export async function prepareReview(rawInput, options = {}) {
 
   if (!documents.length) integrity.errors.push("没有可审查文档")
   integrity.status = integrity.errors.length ? "failed" : integrity.warnings.length ? "partial" : "verified"
-  const preflight = await buildPreflight(documents, root, manifest)
+  for (const document of documents) {
+    for (const image of document.images) image.section = locationFor(document, image.line).section
+  }
+  const usable = integrity.status !== "failed"
+  const preflight = await buildPreflight(usable ? documents : [], root, usable ? manifest : null)
   return {
     reviewPreparationVersion: "1.0",
     mode: "document-review",
@@ -451,11 +498,12 @@ async function main() {
   if (output) {
     await mkdir(dirname(output), { recursive: true })
     await writeFile(output, json, "utf8")
-    process.stdout.write(`${JSON.stringify({ status: result.sourceIntegrity.status, output, documents: result.documents.length, candidates: result.preflightCandidates.length })}\n`)
+    process.stdout.write(`${JSON.stringify({ status: result.sourceIntegrity.status, output, documents: result.documents.length, candidates: result.preflightCandidates.length, ...(result.sourceIntegrity.errors.length ? { errors: result.sourceIntegrity.errors } : {}) })}\n`)
   } else process.stdout.write(json)
+  if (result.sourceIntegrity.status === "failed") process.exitCode = 1
 }
 
-if (pathToFileURL(process.argv[1]).href === import.meta.url) {
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   main().catch((error) => {
     process.stderr.write(`${JSON.stringify({ status: "error", error: error instanceof Error ? error.message : String(error) }, null, 2)}\n`)
     process.exitCode = 2

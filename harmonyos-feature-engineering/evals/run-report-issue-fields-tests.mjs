@@ -41,8 +41,9 @@ try {
   const output = join(temp, 'test-feature/demo-device-validation-report.md')
   await renderDeviceReport(plan, results, output)
   const runtimeMarkdown = await readFile(output, 'utf8')
-  const problems = runtimeMarkdown.slice(runtimeMarkdown.indexOf('## 6.'))
-  check(problems.indexOf('/ P2') < problems.indexOf('/ P1'), 'runtime issue section sorts severity independently of normal point order')
+  const problems = runtimeMarkdown.slice(runtimeMarkdown.indexOf('## 1. Demo 验证问题'), runtimeMarkdown.indexOf('## 2. 验证说明'))
+  check(problems.includes('### 问题明细') && problems.includes('### 待确认项') && problems.includes('### 证据索引'), 'issues section leads the report with the review template sections')
+  check(problems.indexOf('/ P2') >= 0 && problems.indexOf('/ P1') >= 0 && problems.indexOf('/ P2') < problems.indexOf('/ P1'), 'runtime issue section sorts severity independently of normal point order')
   for (const field of ['验证方式：运行验证（模拟器）', '发现日期：2026-10-10', '状态记录日期：2026-10-12', '官网修复状态：未修复', '维度：准确性', '原文：对应原文', '被检验主张：被检验预期', '影响：实际影响', '建议：具体建议', url]) check(problems.includes(field), `runtime report renders ${field}`)
   const legacyResults = structuredClone(results)
   legacyResults.points.forEach((point) => { delete point.issue })
@@ -61,12 +62,24 @@ try {
   sharedResults.points.forEach((point) => { point.evidence = [{ type: 'screenshot', path: screenshot, label: 'shared screenshot' }] })
   await renderDeviceReport(plan, sharedResults, output)
   const sharedMarkdown = await readFile(output, 'utf8')
-  const beforeProblems = sharedMarkdown.slice(0, sharedMarkdown.indexOf('## 6.'))
-  check(!beforeProblems.includes('实际差异') && !beforeProblems.includes('分析依据') && beforeProblems.includes('查看问题明细与证据'), 'problem points use summary links instead of repeating full result and analysis')
+  const stepDetails = sharedMarkdown.slice(sharedMarkdown.indexOf('## 5. Demo 验证步骤与效果'))
+  check(stepDetails.includes('实际差异') && !stepDetails.includes('分析依据') && stepDetails.includes('查看问题明细与证据'), 'problem points include the observed effect and link to analysis')
   check((sharedMarkdown.match(/<img /g) ?? []).length === 1 && sharedMarkdown.includes('查看已展示证据'), 'multiple problems sharing one screenshot embed it only once')
   const fragmentTargets = [...sharedMarkdown.matchAll(/\]\(#([a-z0-9-]+)\)/g)].map((match) => match[1])
   check(fragmentTargets.length > 0 && fragmentTargets.every((target) => sharedMarkdown.includes(`id="${target}"`)), 'severity-sorted problem and shared-evidence links resolve to real anchors')
   check(!sharedMarkdown.includes('#### 异常记录'), 'one structured problem chapter replaces the old duplicate anomaly section')
+  check(problems.includes('[查看验证步骤与效果](#point-') && stepDetails.includes('[查看问题明细与证据 · DEMO-'), 'issue details and validation points link in both directions')
+  const pendingResults = structuredClone(results)
+  pendingResults.points[0].status = '无法判定'
+  await renderDeviceReport(plan, pendingResults, output)
+  const pendingMarkdown = await readFile(output, 'utf8')
+  const pendingSection = pendingMarkdown.slice(pendingMarkdown.indexOf('### 待确认项'), pendingMarkdown.indexOf('### 证据索引'))
+  check(pendingSection.includes('无法判定') && pendingSection.includes('](#issue-'), 'inconclusive observation appears in the pending section')
+  const cleanResults = structuredClone(results)
+  for (const item of cleanResults.points) { item.status = '通过'; delete item.issue }
+  await renderDeviceReport(plan, cleanResults, output)
+  const cleanMarkdown = await readFile(output, 'utf8')
+  check(cleanMarkdown.includes('已执行范围内未记录问题或待确认异常') && cleanMarkdown.includes('## 5. Demo 验证步骤与效果'), 'an empty issue section precedes successful validation details')
   const legacyAnomalies = { ...sharedResults, anomalies: '旧报告的设备启动异常说明' }
   await renderDeviceReport(plan, legacyAnomalies, output)
   const legacyAnomaliesMarkdown = await readFile(output, 'utf8')
@@ -83,10 +96,19 @@ try {
   childResults.points[0].variants.push({ id: 'v2', actual: 'fixture' })
   childResults.points[0].defaultEquivalence = { status: '不通过', actual: '对照不同', statusReason: '对照原因' }
   childResults.points[0].interactions = [{ id: 'click', status: '不通过', actual: '点击差异', statusReason: '交互原因' }]
-  await renderDeviceReport(childPlan, childResults, output)
+  childResults.summary = '全部通过'
+  const childReport = await renderDeviceReport(childPlan, childResults, output)
+  check(childReport.passed === 0 && childReport.applicable === 1, 'failed required subchecks are excluded from the passed total')
   const childMarkdown = await readFile(output, 'utf8')
-  const childSummary = childMarkdown.slice(0, childMarkdown.indexOf('## 6.'))
-  check(!childSummary.includes('对照不同') && !childSummary.includes('点击差异') && childMarkdown.includes('对照不同') && childMarkdown.includes('点击差异'), 'default comparison and interaction problems keep detail only in the problem chapter')
+  const childSummary = childMarkdown.slice(childMarkdown.indexOf('## 5. Demo 验证步骤与效果'))
+  check(childSummary.includes('对照不同') && childSummary.includes('点击差异') && !childSummary.includes('对照原因') && !childSummary.includes('交互原因'), 'default comparison and interaction steps show results with analysis in the problem chapter')
   check((childMarkdown.match(/<img /g) ?? []).length === 1, 'child problems borrowing the parent screenshot do not duplicate it')
+  check(childSummary.includes('验证状态：**不通过**') && childMarkdown.includes('0 / 1') && !childMarkdown.includes('全部通过'), 'detail and overview use the effective failure rather than the parent claim')
+  childResults.points[0].defaultEquivalence.status = '通过'
+  for (const status of ['待验证', '无法判定']) {
+    childResults.points[0].interactions[0].status = status
+    const incomplete = await renderDeviceReport(childPlan, childResults, output)
+    check(incomplete.passed === 0 && (await readFile(output, 'utf8')).includes('验证状态：**' + status + '**'), 'incomplete required subcheck cannot count as passed')
+  }
   console.log(`ok - ${checks} report issue field checks`)
 } finally { await rm(temp, { recursive: true, force: true }) }

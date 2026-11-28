@@ -3,7 +3,7 @@
 文档审查报告与设备运行验证报告各自保留，使用统一的问题跟踪字段，不生成独立总报告或运行独立合并工具。
 
 - 文档审查模板：[review-report.md](../assets/report-template/review-report.md)。问题明细仍为 `findings[]`，附加 `findings[].issue`；原九个评分维度及门禁不变。
-- 运行验证模板：[demo-device-validation-report.md](../assets/report-template/demo-device-validation-report.md)。问题跟踪字段为 `results.points[].issue`；默认等价对照或交互子项也可填写 `.issue`。模拟器与真机同样适用。
+- 运行验证模板：[demo-device-validation-report.md](../assets/report-template/demo-device-validation-report.md)。问题跟踪字段为 `results.points[].issue`；默认等价对照或交互子项也可填写 `.issue`。正文先展示验证问题，随后展示步骤与效果，通过问题 ID 与验证点互相链接。模拟器与真机同样适用。
 
 未知字段用 null，不用生成时间、抓取时间、文件修改时间或复测时间冒充首次发现日期。旧报告缺少附加字段时显示待补充或未核实，不编造历史事实。
 

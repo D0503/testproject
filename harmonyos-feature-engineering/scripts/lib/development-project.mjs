@@ -9,7 +9,7 @@ const sha256File = async (path) => createHash("sha256").update(await readFile(pa
 
 const execFileAsync = promisify(execFile)
 const SKIP = new Set([".git", ".idea", ".hvigor", "build", "node_modules", "oh_modules", "ohos-feature-engineering"])
-const TEXT_EXTENSIONS = new Set([".ets", ".ts", ".json", ".json5"])
+const TEXT_EXTENSIONS = new Set([".ets", ".ts", ".json", ".json5", ".cpp", ".cc", ".c", ".h", ".hpp", ".cmake", ".txt"])
 
 async function exists(path) {
   try { await access(path); return true } catch { return false }
@@ -359,9 +359,11 @@ export async function runStaticScenarioChecks(projectPath, scenario, inspection)
   const fileData = []
   for (const path of files) fileData.push({ path, relativePath: slash(relative(projectRoot, path)), content: await readFile(path, "utf8") })
   const results = []
+  const applicableStatuses = []
   for (const rule of scenario.staticRules) {
     const evidence = []
     let status = "passed"
+    let applicable = true
     if (rule.kind === "require_any") {
       for (const pattern of rule.patterns) for (const file of fileData) {
         const match = regexEvidence(file, pattern, projectRoot, rule.id)
@@ -370,8 +372,10 @@ export async function runStaticScenarioChecks(projectPath, scenario, inspection)
       if (!evidence.length) status = rule.onMissing
     } else if (rule.kind === "conditional_require") {
       const applies = fileData.some((file) => new RegExp(rule.when, "mi").test(file.content))
-      if (!applies) status = "not_run"
-      else {
+      if (!applies) {
+        applicable = false
+        status = "not_run"
+      } else {
         for (const pattern of rule.patterns) {
           const match = fileData.map((file) => regexEvidence(file, pattern, projectRoot, rule.id)).find(Boolean)
           if (match) evidence.push(match)
@@ -403,9 +407,14 @@ export async function runStaticScenarioChecks(projectPath, scenario, inspection)
       status = "inconclusive"
     }
     results.push({ id: rule.id, status, message: rule.message, evidence })
+    if (applicable) applicableStatuses.push(status)
   }
-  const status = results.some((item) => item.status === "failed") ? "failed" :
-    results.some((item) => item.status === "inconclusive") ? "inconclusive" : "passed"
+  let status
+  if (applicableStatuses.includes("failed")) status = "failed"
+  else if (applicableStatuses.includes("blocked")) status = "blocked"
+  else if (applicableStatuses.every(item => item === "not_run")) status = "not_run"
+  else if (applicableStatuses.every(item => item === "passed")) status = "passed"
+  else status = "inconclusive"
   return { status, rules: results }
 }
 

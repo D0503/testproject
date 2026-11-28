@@ -16,4 +16,4 @@
 
 完成确认后使用 `verify-development.mjs --device-type emulator --device <确认后的 serial> --execute-build --execute-run`，真机使用 `--device-type real-device`；原有实现、判据、基线参数照常提供。签名要求按目标安装环境检查；不对模拟器强制套用真机签名流程，安装器要求签名时按实际错误处理。
 
-Demo 结果填写 `environment.deviceType`（`emulator|real-device`）、设备型号/模拟器镜像名称和版本，`limitations` 写明未覆盖效果。旧结果缺少类型时显示“未标注”，不得默认当成真机。累计报告统一命名为 `demo-device-validation-report.md/json`，正文为“设备验证报告”，适用于模拟器与真机；后续批次从已交付的 JSON 续接结果。两种环境共用同一个 Demo 工程与编号；报告按 `demoId + deviceType + scenarioId` 分别保留结果，同环境同场景复测才替换，不生成带环境后缀的报告副本。证据分别存入该 Demo 的 `evidence/emulator/` 与 `evidence/device/`，多场景截图以场景 ID 区分，不复制工程。
+Demo 结果填写 `environment.deviceType`（`emulator|real-device`）、设备型号/模拟器镜像名称和版本。将本轮确认的设备 ID 或模拟器 serial 写入 `environment.deviceId`，用于区分同型号设备。`limitations` 写明未覆盖效果。旧结果缺少类型时显示“未标注”，不得默认当成真机。累计报告统一命名为 `demo-device-validation-report.md/json`，正文为“设备验证报告”，适用于模拟器与真机；后续批次从已交付的 JSON 续接结果。两种环境共用同一个 Demo 工程与编号；报告按 Demo、场景和环境分别保留结果。环境由设备类型、设备标识、系统版本、SDK/API、HDS 版本和显示设置确定。旧结果缺少设备标识时回退到设备名称；同环境同场景复测才替换，不生成带环境后缀的报告副本。证据分别存入该 Demo 的 `evidence/emulator/` 与 `evidence/device/`，多场景或多设备截图使用场景与环境各自可区分的文件名，不复制工程。

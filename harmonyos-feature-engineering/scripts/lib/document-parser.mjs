@@ -51,31 +51,10 @@ function fenceFor(content) {
   return "`".repeat(Math.max(3, longest + 1))
 }
 
-function normalizeMarkdown(value) {
-  const lines = String(value).replace(/\r\n?/g, "\n").split("\n")
-  const output = []
-  let fence = null
-  let blank = false
-  for (const raw of lines) {
-    const line = fence ? raw.replace(/[ \t]+$/g, "") : raw.replace(/[ \t]+/g, " ").trim()
-    const fenceMatch = /^(`{3,})([^`]*)$/.exec(line.trim())
-    if (fenceMatch) fence = fence ? null : fenceMatch[1]
-    if (!fence && !line) {
-      if (!blank && output.length) output.push("")
-      blank = true
-      continue
-    }
-    output.push(line)
-    blank = false
-  }
-  while (output[output.length - 1] === "") output.pop()
-  return output.join("\n")
-}
-
 function collectMarkdownLinks(markdown) {
   const links = []
   const seen = new Set()
-  for (const match of String(markdown).matchAll(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g)) {
+  for (const match of String(markdown).matchAll(/(?<!!)\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g)) {
     const url = match[2]
     if (seen.has(url)) continue
     seen.add(url)
@@ -84,41 +63,39 @@ function collectMarkdownLinks(markdown) {
   return links
 }
 
-function collectCodeBlocks(markdown) {
-  const blocks = []
-  const lines = String(markdown).split("\n")
+function scanFences(lines) {
+  const codeBlocks = []
+  const fenceLines = new Set()
   let current = null
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index]
+  for (const [index, line] of lines.entries()) {
+    const number = index + 1
     if (!current) {
-      const start = /^\s*(`{3,})(.*)$/.exec(line)
-      if (start) current = { fence: start[1], language: start[2].trim() || null, startLine: index + 1, lines: [] }
+      const match = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
+      if (!match || (match[1][0] === '`' && match[2].includes('`'))) continue
+      current = { marker: match[1], language: match[2].trim().split(/\s+/, 1)[0] || null, startLine: number }
+      fenceLines.add(number)
       continue
     }
-    if (line.trimStart().startsWith(current.fence)) {
-      blocks.push({
-        index: blocks.length,
-        language: current.language,
-        startLine: current.startLine,
-        endLine: index + 1,
-        content: current.lines.join("\n"),
-      })
+    const close = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line)
+    if (close && close[1][0] === current.marker[0] && close[1].length >= current.marker.length) {
+      codeBlocks.push({ index: codeBlocks.length, language: current.language, startLine: current.startLine, endLine: number, content: lines.slice(current.startLine, index).join("\n") })
+      fenceLines.add(number)
       current = null
-    } else {
-      current.lines.push(line)
     }
   }
-  return blocks
+  if (current) {
+    codeBlocks.push({ index: codeBlocks.length, language: current.language, startLine: current.startLine, endLine: lines.length, content: lines.slice(current.startLine).join("\n") })
+  }
+  return { codeBlocks, fenceLines }
 }
 
-function collectSections(markdown) {
-  const lines = String(markdown).split("\n")
+function collectSections(lines, codeLine) {
   const sections = []
   let current = { level: 0, heading: "文档开头", lineStart: 1, lines: [] }
   for (let index = 0; index < lines.length; index += 1) {
-    const heading = /^(#{1,6})\s+(.+)$/.exec(lines[index])
+    const heading = !codeLine(index + 1) && /^ {0,3}(#{1,6})\s+(.+)$/.exec(lines[index])
     if (heading) {
-      if (current.lines.some((line) => line.trim()) || sections.length) {
+      if (current.level > 0 || current.lines.some((line) => line.trim())) {
         current.lineEnd = index
         current.text = current.lines.join("\n").trim()
         delete current.lines
@@ -136,52 +113,64 @@ function collectSections(markdown) {
   return sections.map((section, index) => ({ id: `section-${index + 1}`, ...section }))
 }
 
-function toPlainText(markdown) {
-  let inFence = false
-  let fence = null
-  const result = []
-  for (const raw of String(markdown).split("\n")) {
-    const marker = /^(`{3,})/.exec(raw)
-    if (marker) {
-      if (!inFence) {
-        inFence = true
-        fence = marker[1]
-      } else if (raw.startsWith(fence)) {
-        inFence = false
-        fence = null
-      }
-      continue
-    }
-    const line = inFence
-      ? raw
-      : raw
-          .replace(/^#{1,6}\s+/, "")
-          .replace(/^[-*+]\s+/, "")
-          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-          .replace(/`([^`]*)`/g, "$1")
-          .replace(/[*~]/g, "")
-    if (line.trim()) result.push(line.trim())
-  }
-  return result.join("\n")
+function toPlainText(lines, fenceLines, codeLine) {
+  return lines.flatMap((line, index) => {
+    if (fenceLines.has(index + 1) || !line.trim()) return []
+    if (codeLine(index + 1)) return [line.trim()]
+    return [line.replace(/^\s{0,3}#{1,6}\s+/, "")
+      .replace(/^[-*+]\s+/, "")
+      .replace(/!?\[([^\]]*)\]\([^)]+\)/g, "$1")
+      .replace(/`([^`]*)`/g, "$1")
+      .replace(/[*~]/g, "").trim()]
+  }).filter(Boolean).join("\n")
 }
 
 export function parseMarkdown(markdown, options = {}) {
-  const contentMarkdown = normalizeMarkdown(markdown)
-  const heading = /^#\s+(.+)$/m.exec(contentMarkdown)
-  return {
-    title: options.title ?? (heading ? heading[1].trim() : null),
-    contentMarkdown,
-    contentText: toPlainText(contentMarkdown),
-    sections: collectSections(contentMarkdown),
-    codeBlocks: collectCodeBlocks(contentMarkdown),
-    links: collectMarkdownLinks(contentMarkdown),
+  const contentMarkdown = String(markdown).replace(/\r\n?/g, "\n")
+  const lines = contentMarkdown.split("\n")
+  const { codeBlocks, fenceLines } = scanFences(lines)
+  const codeLines = new Set()
+  for (const block of codeBlocks) {
+    for (let line = block.startLine; line <= block.endLine; line += 1) codeLines.add(line)
   }
+  const codeLine = (line) => codeLines.has(line)
+  const sections = collectSections(lines, codeLine)
+  const prose = lines.map((line, index) => codeLine(index + 1) ? "" : line)
+  const images = prose.flatMap((line, index) => Array.from(
+    line.matchAll(/!\[((?:\\.|[^\]\\])*)\]\((<[^>]+>|[^)\s]+)\)/g),
+    (match) => ({ alt: match[1].replace(/\\([\[\]\\])/g, "$1"), target: match[2].replace(/^<|>$/g, ""), line: index + 1 }),
+  ))
+  return {
+    title: options.title ?? sections.find((section) => section.level === 1)?.heading ?? null,
+    contentMarkdown,
+    contentText: toPlainText(lines, fenceLines, codeLine),
+    sections,
+    codeBlocks,
+    links: collectMarkdownLinks(prose.join("\n")),
+    images,
+  }
+}
+
+function imageAttribute(attributes, name) {
+  const match = new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s"\\x27<>=`]+))', "i").exec(attributes)
+  return decodeEntities(match?.[1] ?? match?.[2] ?? match?.[3] ?? "")
+}
+
+function htmlImageMarkdown(attributes, baseUrl) {
+  const src = imageAttribute(attributes, "src").trim()
+  if (!src || (/^[a-z][a-z0-9+.-]*:/i.test(src) && !/^https?:/i.test(src))) return ""
+  const target = normalizeUrl(src, baseUrl) ?? (!baseUrl ? src : null)
+  if (!target) return ""
+  const encoded = target.replace(/[\s()<>"\\]/g, (character) => encodeURIComponent(character).replace(/[()]/g, (paren) => paren === "(" ? "%28" : "%29"))
+  const alt = imageAttribute(attributes, "alt").replace(/[\r\n]+/g, " ").replace(/[\[\]\\]/g, "\\$&")
+  return "![" + alt + "](" + encoded + ")"
 }
 
 export function parseHtml(html, options = {}) {
   const links = []
   const seenLinks = new Set()
   const codeBlocks = []
+  const images = []
   const rawTitle = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(String(html))
   let value = String(html)
     .replace(/<!--[\s\S]*?-->/g, "")
@@ -195,6 +184,14 @@ export function parseHtml(html, options = {}) {
     const placeholder = `DOCREVIEWCODEBLOCK${codeBlocks.length}TOKEN`
     codeBlocks.push({ index: codeBlocks.length, language, content, placeholder, fence })
     return `\n${placeholder}\n`
+  })
+
+  value = value.replace(/<img\b((?:"[^"]*"|'[^']*'|[^'"<>])*)>/gi, (_, attrs) => {
+    const image = htmlImageMarkdown(attrs, options.baseUrl)
+    if (!image) return ""
+    const placeholder = "DOCREVIEWIMAGE" + images.length + "TOKEN"
+    images.push({ placeholder, image })
+    return placeholder
   })
 
   value = value.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (_, attrs, body) => {
@@ -221,9 +218,10 @@ export function parseHtml(html, options = {}) {
   value = decodeEntities(value)
 
   for (const block of codeBlocks) {
-    value = value.replace(block.placeholder, `${block.fence}${block.language ?? ""}\n${block.content}\n${block.fence}`)
+    value = value.replace(block.placeholder, () => `${block.fence}${block.language ?? ""}\n${block.content}\n${block.fence}`)
   }
-  const parsed = parseMarkdown(value, { title: options.title ?? (rawTitle ? stripFragment(rawTitle[1]) : null) })
+  for (const { placeholder, image } of images) value = value.replace(placeholder, () => image)
+  const parsed = parseMarkdown(value.trim(), { title: options.title ?? (rawTitle ? stripFragment(rawTitle[1]) : null) })
   const combinedLinks = [...links]
   const known = new Set(links.map((item) => item.url))
   for (const item of parsed.links) {

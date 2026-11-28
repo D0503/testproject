@@ -34,7 +34,9 @@ export function featurePreflight(documents, locate) {
   const add = (featureId, ruleId, type, message, locations, details = {}) => candidates.push({ type, message, locations, details: { featureId, ruleId, requiresSemanticReview: true, ...details } })
   const signals = new Map()
   for (const document of documents) {
-    const prose = document.contentMarkdown.replace(/```[^\n]*\n[\s\S]*?```/g, '')
+    const proseLines = document.contentMarkdown.split('\n')
+    for (const block of document.codeBlocks) proseLines.fill('', block.startLine - 1, block.endLine)
+    const prose = proseLines.join('\n')
     const executable = document.codeBlocks.map((block) => codeViews(block.content).code).join('\n')
     const enabled = PROFILES.filter((profile) => profile.signal.test(prose + '\n' + executable))
     coverage.push({ source: document.sourcePath ?? document.canonicalUrl ?? document.sourceUrl, enabledProfiles: enabled.map((profile) => profile.id), manualReviewRequired: ['完整技术主张、上下文与证据复核', ...enabled.flatMap((profile) => profile.manual)], completeTechnicalCoverage: false })
@@ -46,7 +48,7 @@ export function featurePreflight(documents, locate) {
       const { code, readable } = codeViews(block.content)
       const section = [...document.sections].reverse().find((item) => item.lineStart <= block.startLine)
       const end = document.sections.find((item) => item.lineStart > block.startLine)?.lineStart ?? Infinity
-      const context = document.contentMarkdown.split('\n').slice((section?.lineStart ?? 1) - 1, end - 1).join('\n').replace(/```[^\n]*\n[\s\S]*?```/g, '')
+      const context = proseLines.slice((section?.lineStart ?? 1) - 1, end - 1).join('\n')
       const ancestors = []
       for (const item of document.sections.filter((item) => item.lineStart <= block.startLine)) {
         while (ancestors.length && ancestors.at(-1).level >= item.level) ancestors.pop()

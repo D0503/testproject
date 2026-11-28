@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { discoverCapabilities, loadCapability } from '../scripts/lib/capability-tools.mjs'
@@ -10,7 +10,15 @@ let checks = 0
 const check = (value, message) => { assert.ok(value, message); checks++ }
 try {
   const current = await discoverCapabilities(root)
-  check(current.features.length === 4 && current.features.every((item) => item.routingReferencePath), 'existing capabilities expose their scenario and routing resource paths')
+  const registry = JSON.parse(await readFile(join(root, "capabilities/registry.json"), "utf8"))
+  const expectedIds = registry.features.filter((item) => item.status === "ready").map((item) => item.id).sort()
+  assert.ok(expectedIds.length > 0, "registry lists ready capabilities")
+  assert.deepEqual(current.features.map((item) => item.id).sort(), expectedIds, "all ready capabilities are discovered")
+  for (const item of current.features) {
+    for (const key of ["scenariosPath", "routingReferencePath"]) {
+      check(typeof item[key] === "string" && (await stat(item[key]).catch(() => null))?.isFile(), item.id + " has a readable " + key)
+    }
+  }
   for (const item of current.features) {
     const loaded = await loadCapability(root, item.displayName)
     check(loaded.feature.id === item.id && loaded.routingReferencePath === item.routingReferencePath, 'discovery and loading resolve the same registered resources')

@@ -44,10 +44,13 @@ export function renderMarkdown(report) {
     `- 结论：${report.verdict.label}`,
     `- 总分：${report.verdict.score ?? "证据不足，未评分"}`,
     `- 接入门禁：\`${report.integrationGate}\``,
-    `- 输入：${mdLink(report.input.value)}`,
-    `- 审查来源数：${report.input.reviewedSources}`,
     "",
     report.verdict.summary,
+    "",
+    "## 实际审查范围",
+    "",
+    `- 审查对象：${mdLink(report.input.value)}`,
+    `- 审查来源数：${report.input.reviewedSources}`,
     "",
     "## 源完整性",
     "",
@@ -60,7 +63,7 @@ export function renderMarkdown(report) {
   for (const item of report.dimensions) lines.push(`| ${escapeCell(item.name)} | ${item.weight} | ${item.score ?? "—"} | ${escapeCell(item.notes)} |`)
 
   const orderedFindings = sortFindingsBySeverity(report.findings)
-  lines.push("", "## Findings", "")
+  lines.push("", "## 问题明细", "")
   if (!orderedFindings.length) lines.push("未发现问题。")
   else lines.push("以下问题按严重度从高到低排列；同一严重度保持原始顺序。", "")
   for (const finding of orderedFindings) {
@@ -108,9 +111,15 @@ export function renderMarkdown(report) {
     }
   }
 
-  lines.push("", "## 证据索引", "", "| ID | 类型 | 来源 | 定位 | 版本 | 抓取/验证时间 |", "|---|---|---|---|---|---|")
-  for (const item of report.evidence) {
-    lines.push(`| ${item.id} | ${item.type} | ${mdLink(item.source)} | ${escapeCell(item.locator)} | ${escapeCell(item.version)} | ${escapeCell(item.capturedAt)} |`)
+  const referenced = new Set(report.findings.flatMap((finding) => finding.evidenceRefs))
+  lines.push("", "## 证据索引", "", "列出问题引用的证据。完整证据、版本、抓取时间与哈希见 review-report.json。", "")
+  const evidence = report.evidence.filter((item) => referenced.has(item.id))
+  if (!evidence.length) lines.push("无问题引用的证据。")
+  else {
+    lines.push("| ID | 来源 | 定位 |", "|---|---|---|")
+    for (const item of evidence) {
+      lines.push(`| ${item.id} | ${mdLink(item.source)} | ${escapeCell(item.locator)} |`)
+    }
   }
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`
 }

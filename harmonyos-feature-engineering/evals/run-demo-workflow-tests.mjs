@@ -215,16 +215,59 @@ try {
   const sceneRerun = JSON.parse(await readFile(layout.featureReportJson, 'utf8'))
   check(sceneRerun.demos.length === 4 && sceneRerun.demos.some((item) => item.plan.scenarioId === 'IL-S008' && item.results.summary === 'search scene summary'), 'rerunning one scene preserves the other scene and environment results')
   const sceneMarkdown = await readFile(layout.featureReport, 'utf8')
-  check(sceneMarkdown.includes('id="d01-real-device-il-s003"') && sceneMarkdown.includes('id="d01-real-device-il-s008"'), 'scene sections have distinct Markdown anchors')
+  check(/id="d01-real-device-il-s003-[a-f0-9]{12}"/.test(sceneMarkdown) && /id="d01-real-device-il-s008-[a-f0-9]{12}"/.test(sceneMarkdown), 'scene sections have distinct Markdown anchors')
   await renderCli(additionalPlanPath, additionalResultsPath, newBatch.collection)
   check(JSON.parse(await readFile(newBatch.collection, 'utf8')).demos.length === 4, 'resumed temporary collection accumulates the new scene')
   await assert.rejects(() => renderCli(firstPlanPath, firstResultsPath, join(resultRoot, 'immersive-light', 'feature-report-data.json')), /collection 必须位于结果目录之外/)
   checks += 1
+  const rerunSource = JSON.parse(await readFile(layout.featureReportJson, 'utf8'))
+  const prior = rerunSource.demos.find(item => item.plan.scenarioId === 'IL-S003' && item.results.demoId === 'D01' && item.results.environment.deviceType === 'real-device')
+  prior.results.points[0].evidence.push({ type: 'video', path: join(layout.workDirectory, 'cleaned.mp4'),
+    label: '历史录屏', summary: '动画在停顿前可见', sha256: 'a'.repeat(64), capturedAt: '2026-01-01T00:00:00Z' })
+  // 直接从旧交付 JSON 续接，旧录屏路径已被清理。
+  await writeFile(layout.featureReportJson, JSON.stringify(rerunSource))
+  const legacyResume = await prepareDemoOutput({ skillRoot: root, root: resultRoot, feature: 'immersive-light', demoId: 'D01' })
+  workDirectories.push(legacyResume.workDirectory)
+  const alternateEvidence = join(layout.evidenceDirectory, 'device', 'alternate-real.png')
+  await writeFile(alternateEvidence, 'fixture other environment')
+  const alternateResults = structuredClone(results)
+  alternateResults.environment = { ...results.environment, deviceId: 'device-2' }
+  alternateResults.summary = 'alternate device summary'
+  const affected = alternateResults.points.find(point => point.defaultEquivalence)
+  affected.defaultEquivalence.status = '无法判定'
+  alternateResults.points[0].evidence = [{ type: 'screenshot', path: alternateEvidence }]
+  await writeFile(firstResultsPath, JSON.stringify(alternateResults))
+  await renderCli(firstPlanPath, firstResultsPath, legacyResume.collection)
+  const legacyAppended = JSON.parse(await readFile(layout.featureReportJson, 'utf8'))
+  check(legacyAppended.demos.length === 5, 'same device model or type with a different device identity retains both results')
+  const alternateRecord = legacyAppended.demos.find(item => item.results.environment.deviceId === 'device-2')
+  check(alternateRecord.results.points.find(point => point.id === affected.id).effectiveStatus === '无法判定',
+    'structured report keeps the effective status independently of the original observation')
+  const historicalEvidence = legacyAppended.demos.find(item =>
+    item.plan.scenarioId === plan.scenarioId && item.results.demoId === 'D01' &&
+    item.results.environment.deviceType === 'real-device' && !item.results.environment.deviceId).results.points[0].evidence
+  check(historicalEvidence.some(item => item.type === 'video' && item.summary === '动画在停顿前可见' && !('path' in item)), 'old process evidence retains the observation after its file is removed')
+  const legacyMarkdown = await readFile(layout.featureReport, 'utf8')
+  check(legacyMarkdown.includes('动画在停顿前可见') && !legacyMarkdown.includes('cleaned.mp4'), 'the report exposes evidence text without a link to removed files')
+  const firstAnchors = [...legacyMarkdown.matchAll(/id="(d01-real-device-il-s003-[a-f0-9]{12})"/g)].map(match => match[1])
+  check(firstAnchors.length === 2 && new Set(firstAnchors).size === 2, 'same-type devices have independent anchors')
+  alternateResults.environment.systemVersion = 'updated os'
+  alternateResults.summary = 'updated system summary'
+  await writeFile(firstResultsPath, JSON.stringify(alternateResults))
+  await renderCli(firstPlanPath, firstResultsPath, legacyResume.collection)
+  check(JSON.parse(await readFile(layout.featureReportJson, 'utf8')).demos.length === 6, 'a system version change keeps prior results')
+  alternateResults.summary = 'retest summary'
+  await writeFile(firstResultsPath, JSON.stringify(alternateResults))
+  await renderCli(firstPlanPath, firstResultsPath, legacyResume.collection)
+  const afterRetest = JSON.parse(await readFile(layout.featureReportJson, 'utf8'))
+  check(afterRetest.demos.length === 6 && afterRetest.demos.some(item => item.results.summary === 'retest summary')
+    && !afterRetest.demos.some(item => item.results.summary === 'updated system summary'), 'same device, version and scene retest replaces only its previous result')
+
   const collectionPath = layout.featureReport
   const collection = await renderFeatureDeviceReport([{ plan: secondPlan, results: secondResults }, { plan, results }], collectionPath)
   const collectionReport = await readFile(collectionPath, 'utf8')
   check(collection.demos === 2 && collectionReport.indexOf('### D01') < collectionReport.indexOf('### D02'), 'feature report keeps demo order')
-  check((collectionReport.match(/^## 5\. 证据文件约定$/gm) ?? []).length === 1, 'feature report has one shared evidence section')
+  check((collectionReport.match(/^## 6\. 证据文件约定$/gm) ?? []).length === 1, 'feature report has one shared evidence section')
   const foreignPlan = structuredClone(secondPlan)
   foreignPlan.featureId = 'another-feature'
   await assert.rejects(() => renderFeatureDeviceReport([{ plan, results }, { plan: foreignPlan, results: secondResults }], collectionPath), /同一报告只能包含一个特性/)

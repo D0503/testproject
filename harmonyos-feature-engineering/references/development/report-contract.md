@@ -29,7 +29,10 @@ static/sdk/build/install/runtime/visual；`component_tree/visual_judgment/screen
 可选 `buildInputs[]` 保存本轮构建前的代码与冻结正文副本及全文件哈希。构建失败时新增 `buildDiagnosis`，分类与证据契约见 [构建失败归因](official-implementation.md#构建失败归因)。初次为 unknown，后续通过 `record-build-diagnosis.mjs` 以日志路径和哈希唯一定位并更新条目，不重建、不改判据；官网问题必须 stop_repair，原构建及总结果保持 failed，设备层保持 not_run。旧报告未包含这些字段时继续兼容。
 
 - `render-development-report.mjs` 接受单目标报告或汇总报告，读取输出目录已有的报告再合并。同工程按能力、路线、场景、开发目标、target、module 识别条目；相同条目重跑替换，不同目标保留，不混入其他工程。
-- 多选场景逐项调用 `verify-development.mjs --scenario <所选ID>`，分别传入对应判据、实施记录和场景目标，共用工程与输出目录；各场景门禁独立执行。设备效果报告以 `demoId + deviceType + scenarioId` 区分条目，新增场景追加，同组合复测替换，Markdown 锚点包含场景 ID。历史单目标 JSON 可逐份传给渲染脚本合并；已有单目标根结构也可直接读取。
+- 多选场景逐项调用 `verify-development.mjs --scenario <所选ID>`，分别传入对应判据、实施记录和场景目标，共用工程与输出目录；各场景门禁独立执行。设备效果报告按 Demo、设备与环境、场景区分条目，新增组合追加，同组合复测替换。Markdown 锚点区分场景和环境。历史单目标 JSON 可逐份传给渲染脚本合并；已有单目标根结构也可直接读取。
+- Demo 验证点按主结果与计划列明的必验子项汇总。不通过、无法判定、待验证依次优先，JSON 的 `effectiveStatus` 记录汇总状态，`status` 保留原始观察。
+- 临时录屏、日志和组件树保留已提供的摘要、时间和哈希，正式 Markdown 和 JSON 用摘要记录。截图是可跳转的报告附件。旧 JSON 中的过程文件路径即使已清理，仍可用现有摘要续接。
+
 - Markdown 只有一个报告标题和结果总览，再按自然语言开发目标展示详细结论、实施依据、分层检查、变化、待验证项和证据。场景 ID 保留在 JSON 内用于追溯，不用于拆分报告文件。
 - `validate-development-report.mjs` 同时支持单目标及汇总 JSON，逐项校验报告与工程归属。
 

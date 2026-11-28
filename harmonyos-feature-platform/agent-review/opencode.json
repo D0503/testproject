@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "agent": {
+    "harmony-review-plan": {"mode": "primary", "description": "根据文档规模和关联规划审查分组"},
+    "harmony-review-group": {"mode": "primary", "description": "平台分组审查"},
+    "harmony-review-sdk": {"mode": "primary", "description": "独立 SDK 声明核验"},
+    "harmony-review-cross": {"mode": "primary", "description": "跨组与高风险复核"},
+    "harmony-quality": {
+      "mode": "primary",
+      "description": "quality",
+      "prompt": "{file:./prompts/quality.md}"
+    },
+    "harmony-evidence": {
+      "mode": "primary",
+      "description": "evidence",
+      "prompt": "{file:./prompts/evidence.md}"
+    },
+    "harmony-review": {
+      "mode": "primary",
+      "description": "完整文档审查：质量与技术证据连续核验"
+    }
+  }
+}

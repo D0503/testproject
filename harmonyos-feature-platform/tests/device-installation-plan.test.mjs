@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {join,dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {installationPackage} from '../engine/scripts/verify-development.mjs';
+test('只为签名包和明确Ability生成分步部署计划，多模块或未知依赖保留CLI原流程',async t=>{
+ const project=await mkdtemp(join(tmpdir(),'device-install-plan-'));t.after(()=>rm(project,{recursive:true,force:true}));
+ const put=async(name,value)=>{const file=join(project,name);await mkdir(dirname(file),{recursive:true});await writeFile(file,typeof value==='string'?value:JSON.stringify(value));};
+ await put('build-profile.json5',{app:{products:[{name:'default'}]}});
+ await put('AppScope/app.json5',{app:{bundleName:'com.example'}});
+ await put('entry/src/main/module.json5',{module:{mainElement:'EntryAbility',abilities:[{name:'EntryAbility'}]}});
+ await put('entry/build/default/outputs/default/entry-signed.hap','signed');
+ await put('entry/build/default/outputs/default/entry-unsigned.hap','unsigned');
+ const module={name:'entry',path:'entry',type:'entry',descriptor:'entry/src/main/module.json5'};
+ const inspection={modules:[module],product:{selected:{name:'default'}}};
+ const result=await installationPackage({project},inspection);
+ assert.equal(result.bundleName,'com.example');assert.equal(result.installPlan.ability,'EntryAbility');
+ assert.deepEqual(result.installPlan.files,[join(project,'entry/build/default/outputs/default/entry-signed.hap')]);
+ const multi=await installationPackage({project},{...inspection,modules:[module,{name:'other',path:'other',type:'feature'}]});
+ assert.equal(multi.installPlan,undefined);
+ await put('entry/build/default/intermediates/hap_metadata/default/output_metadata.json',[{dependRemoteHsps:[{hspPath:join(project,'external.hsp')}]}]);
+ await put('external.hsp','unknown signing');
+ const dependency=await installationPackage({project},inspection);assert.equal(dependency.installPlan,undefined);
+});

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "agent": {
+    "harmony-resolve": {
+      "mode": "primary",
+      "description": "resolve",
+      "prompt": "{file:./prompts/resolve.md}"
+    },
+    "harmony-criteria": {
+      "mode": "primary",
+      "description": "criteria",
+      "prompt": "{file:./prompts/criteria.md}"
+    },
+    "harmony-implement": {
+      "mode": "primary",
+      "description": "implement",
+      "prompt": "{file:./prompts/implement.md}"
+    },
+    "harmony-verify": {
+      "mode": "primary",
+      "description": "verify",
+      "prompt": "{file:./prompts/verify.md}"
+    }
+  }
+}
